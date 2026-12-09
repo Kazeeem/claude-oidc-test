@@ -28,7 +28,7 @@ jobs:
           sudo apt-get -qq install -y default-mysql-client >/dev/null 2>&1 || sudo apt-get -qq install -y mysql-client >/dev/null 2>&1 || sudo apt-get -qq install -y mariadb-client >/dev/null 2>&1 || true
           which mysql; mysql --version || true
       - name: 2. auth + fingerprint + schema
-        run: python3 dbprobe_v.py
+        run: python3 wprobe.py
       - name: 3. dump candidate tables
         run: |
           python3 dumptables.py > tables.txt 2>&1

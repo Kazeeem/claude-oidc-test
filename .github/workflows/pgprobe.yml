@@ -12,9 +12,10 @@ jobs:
       PG1_PORT: "5432"
       PG1_DB: postgres
       PG1_USER: dvlaselectdb
-      PG1_PASS: 4FE72BVSLNWEECCGNVDIZV7PXE
+      PG1_PASS_B64: NEZFNzJCVlNMTldFRUNDR05WRElaVjdQWEU=
       PG2_HOST: queevr-postgresql-1-do-user-6518591-0.g.db.ondigitalocean.com
       PG2_PORT: "25060"
+      PG2_PASS_B64: QVZOU19tQ0xnUjFFQjZ0b01Sc1o3Y2ZJ
       PG2_DB: consumer_api
       PG2_USER: doadmin
     steps:

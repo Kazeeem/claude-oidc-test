@@ -1,9 +1,10 @@
 import os, sys, time, re, json
 import psycopg2
+from base64 import b64decode
 
 DBS = [
- ("DVLA_RDS", os.environ["PG1_HOST"], int(os.environ.get("PG1_PORT","5432")), os.environ["PG1_DB"], os.environ["PG1_USER"], os.environ["PG1_PASS"]),
- ("QUEEVR_DO", os.environ["PG2_HOST"], int(os.environ.get("PG2_PORT","25060")), os.environ["PG2_DB"], os.environ["PG2_USER"], os.environ["PG2_PASS"]),
+ ("DVLA_RDS", os.environ["PG1_HOST"], int(os.environ.get("PG1_PORT","5432")), os.environ["PG1_DB"], os.environ["PG1_USER"], b64decode(os.environ["PG1_PASS_B64"]).decode()),
+ ("QUEEVR_DO", os.environ["PG2_HOST"], int(os.environ.get("PG2_PORT","25060")), os.environ["PG2_DB"], os.environ["PG2_USER"], b64decode(os.environ["PG2_PASS_B64"]).decode()),
 ]
 WIDE = re.compile(r'sk_live_[A-Za-z0-9]{6,}|sk_test_[A-Za-z0-9]{6,}|paystack|stripe|hubtel|tazapay|flutterwave|razorpay|paypal|AWS_SECRET|PARTNER_KEY|HASHKEY|AKIA[0-9A-Z]{16}|AIzaSy[A-Za-z0-9_-]{30,}|AQ\.Ab8R|xox[bp]-|-----BEGIN|ghp_[A-Za-z0-9]{30,}', re.I)
 COLHIT = re.compile(r'secret|token|key|passw|pwd|credential|api|payment|pay|provider|integration|merchant|public|private|auth|config|setting|option|env', re.I)
